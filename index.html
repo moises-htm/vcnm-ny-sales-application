@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VintageClothingNearMe.com — Retail Sales Associate Application — New York</title>
+  <style>
+    :root { --ink:#161616; --muted:#5d6470; --line:#d9dee7; --brand:#111827; --bg:#f6f7f9; --card:#fff; }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+    header{background:var(--brand);color:#fff;padding:34px 18px} main{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+    h1{font-size:28px;margin:0 0 8px} h2{font-size:20px;margin:0 0 14px} h3{font-size:16px;margin:18px 0 10px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    .notice{background:#fff8e6;border-color:#f2d48a}.safe{background:#eefdf4;border-color:#b9e6c8}.danger{background:#fff0f0;border-color:#f0bcbc}
+    label{display:block;font-weight:650;margin:12px 0 6px}.hint{font-size:13px;color:var(--muted);font-weight:400}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    input,select,textarea{width:100%;padding:10px;border:1px solid #c8ced8;border-radius:8px;font:inherit;background:#fff} textarea{min-height:88px}
+    .checks label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:8px 0}.checks input{width:auto;margin-top:3px}
+    .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.daybox{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fafafa}.daybox label{margin:6px 0 4px;font-size:13px}
+    button{background:#111827;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;margin:6px 8px 6px 0} button.secondary{background:#374151}.small{font-size:13px;color:var(--muted)}
+    #output{white-space:pre-wrap;background:#0b1020;color:#e8eefc;border-radius:12px;padding:14px;min-height:120px;overflow:auto}.required::after{content:' *';color:#b00020}
+    footer{font-size:12px;color:var(--muted);margin-top:24px}@media(max-width:760px){.row,.days{grid-template-columns:1fr} h1{font-size:23px}}
+  </style>
+</head>
+<body>
+<header>
+  <main style="padding:0;">
+    <h1>VintageClothingNearMe.com — Retail Sales Associate Application</h1>
+    <div>New York retail sales role · Public application interest form</div>
+  </main>
+</header>
+<main>
+  <section class="card notice">
+    <h2>Applicant Notice</h2>
+    <p>This form is for a Retail Sales Associate opportunity in New York. VintageClothingNearMe.com is an equal opportunity employer.</p>
+    <p><strong>Estimated hourly pay range:</strong> $17.00–$22.00/hour, depending on experience, availability, role needs, and applicable law. Final compensation will be confirmed during the hiring process.</p>
+    <p class="small">Do not include Social Security number, date of birth, citizenship/nationality, medical/disability details, family or marital status, religion, race, gender identity, veteran status, salary history, or criminal history in this form.</p>
+  </section>
+
+  <form id="appForm" class="card">
+    <h2>Application Form</h2>
+    <p class="hint">Fields marked * are required.</p>
+
+    <h3>Contact Information</h3>
+    <div class="row">
+      <div><label class="required" for="legalName">Full name</label><input id="legalName" required autocomplete="name"></div>
+      <div><label for="preferredName">Preferred name</label><input id="preferredName"></div>
+    </div>
+    <div class="row">
+      <div><label class="required" for="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
+      <div><label class="required" for="phone">Phone</label><input id="phone" type="tel" required autocomplete="tel"></div>
+    </div>
+    <div class="row">
+      <div><label for="cityState">City / state where you are based</label><input id="cityState" placeholder="Example: Brooklyn, NY"></div>
+      <div><label class="required" for="contactPref">Preferred contact method</label><select id="contactPref" required><option value="">Select</option><option>Email</option><option>Phone call</option><option>Text/SMS</option></select></div>
+    </div>
+    <div class="checks"><label><input id="smsConsent" type="checkbox"> I agree to receive text/SMS messages about my application. Message/data rates may apply. This consent is not required to apply.</label></div>
+
+    <h3>Position Details</h3>
+    <div class="row">
+      <div><label class="required" for="position">Position applied for</label><select id="position" required><option>Retail Sales Associate</option><option>Seasonal Retail Sales Associate</option><option>Part-time Retail Sales Associate</option></select></div>
+      <div><label for="locationPref">Preferred work location / area</label><input id="locationPref" placeholder="Example: Brooklyn / NYC"></div>
+    </div>
+    <div class="row">
+      <div><label class="required" for="startDate">Earliest start date</label><input id="startDate" type="date" required></div>
+      <div><label class="required" for="employmentType">Preferred employment type</label><select id="employmentType" required><option value="">Select</option><option>Full-time</option><option>Part-time</option><option>Seasonal</option><option>Open to more than one option</option></select></div>
+    </div>
+    <div class="row">
+      <div><label class="required" for="daysPerWeek">How many days per week would you like to work?</label><input id="daysPerWeek" type="number" min="1" max="7" required></div>
+      <div><label class="required" for="hoursPerWeek">How many hours per week would you like to work?</label><input id="hoursPerWeek" type="number" min="1" max="60" required></div>
+    </div>
+
+    <h3>Availability</h3>
+    <p class="hint">Please list general availability. Do not include religious, medical, family, or protected-class details.</p>
+    <div class="days" id="availabilityDays"></div>
+    <div class="row">
+      <div><label class="required" for="weekends">Can you work weekends?</label><select id="weekends" required><option value="">Select</option><option>Yes</option><option>No</option><option>Sometimes</option></select></div>
+      <div><label class="required" for="holidays">Can you work holiday / peak retail periods?</label><select id="holidays" required><option value="">Select</option><option>Yes</option><option>No</option><option>Sometimes</option></select></div>
+    </div>
+    <label for="availabilityNotes">Availability notes</label><textarea id="availabilityNotes" placeholder="Example: Weekdays after 2pm; Sundays open; prefer 4 shifts/week."></textarea>
+
+    <h3>Legal Work Eligibility</h3>
+    <div class="row">
+      <div><label class="required" for="authorized">Are you legally authorized to work in the United States?</label><select id="authorized" required><option value="">Select</option><option>Yes</option><option>No</option></select><div class="hint">Do not provide citizenship, nationality, or document details now. If hired, employment eligibility will be verified through Form I-9.</div></div>
+      <div><label class="required" for="age18">Are you at least 18 years old?</label><select id="age18" required><option value="">Select</option><option>Yes</option><option>No</option></select><div class="hint">Do not provide date of birth.</div></div>
+    </div>
+
+    <h3>Retail / Sales Experience</h3>
+    <label class="required" for="retailExp">Describe your retail, sales, customer service, styling, merchandising, inventory, or vintage clothing experience.</label><textarea id="retailExp" required></textarea>
+    <div class="row">
+      <div><label for="yearsExp">Years of relevant experience</label><select id="yearsExp"><option value="">Select</option><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>5+ years</option></select></div>
+      <div><label for="posExp">POS / cashier experience</label><select id="posExp"><option value="">Select</option><option>Yes</option><option>No</option><option>Some</option></select></div>
+    </div>
+    <label for="skills">Relevant skills</label><textarea id="skills" placeholder="Example: customer service, upselling, opening/closing, inventory, Shopify, Square, bilingual customer service."></textarea>
+    <label for="languages">Languages you can use for work-related customer service</label><input id="languages" placeholder="Example: English, Spanish">
+
+    <h3>References</h3>
+    <label for="references">Professional references</label><textarea id="references" placeholder="Name, role/company, phone/email, relationship. Do not include protected-class details."></textarea>
+    <div class="checks"><label><input id="refPermission" type="checkbox"> VintageClothingNearMe.com may contact my listed references and prior employers about my work history and qualifications.</label></div>
+
+    <h3>Applicant Certification</h3>
+    <div class="checks">
+      <label><input id="certify" type="checkbox" required> I certify that the information I am submitting is true and complete to the best of my knowledge.</label>
+      <label><input id="noSensitive" type="checkbox" required> I understand that I should not include salary history, criminal history, Social Security number, date of birth, citizenship/nationality, medical/disability information, or protected-class information in this form.</label>
+    </div>
+
+    <button type="submit">Generate Application Text</button>
+    <button type="button" class="secondary" id="copyBtn">Copy Application Text</button>
+    <button type="button" class="secondary" id="emailBtn">Email Application</button>
+  </form>
+
+  <section class="card safe">
+    <h2>Generated Application Text</h2>
+    <p class="small">Use this text to email the application or paste it into the recruiting workflow.</p>
+    <pre id="output">Fill the form and click “Generate Application Text.”</pre>
+  </section>
+
+  <section class="card danger">
+    <h2>Legal-Safe Screening Reminder</h2>
+    <p>Hiring reviewers should evaluate only job-related qualifications, availability, work authorization yes/no, 18+ yes/no, skills, experience, references, and next action. Do not ask for or rely on salary history, criminal history at the initial application stage, DOB, SSN, citizenship/nationality, medical/disability details, family/marital/religion/race/gender/veteran/EEO details, or other protected-class information.</p>
+  </section>
+
+  <footer>Public form prepared for VintageClothingNearMe.com. This is a practical template, not legal advice. Review with HR/legal counsel before using at scale, especially for background checks, AI screening, recruiters, or automated decision tools.</footer>
+</main>
+<script>
+  const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const availabilityDays = document.getElementById('availabilityDays');
+  days.forEach(day => {
+    const div = document.createElement('div'); div.className = 'daybox';
+    const strong = document.createElement('strong'); strong.textContent = day;
+    const fromLabel = document.createElement('label'); fromLabel.textContent = 'From';
+    const fromInput = document.createElement('input'); fromInput.id = `${day}-from`; fromInput.placeholder = '9:00 AM';
+    const toLabel = document.createElement('label'); toLabel.textContent = 'To';
+    const toInput = document.createElement('input'); toInput.id = `${day}-to`; toInput.placeholder = '5:00 PM';
+    div.append(strong, fromLabel, fromInput, toLabel, toInput);
+    availabilityDays.appendChild(div);
+  });
+  const ids = ['legalName','preferredName','email','phone','cityState','contactPref','smsConsent','position','locationPref','startDate','employmentType','daysPerWeek','hoursPerWeek','weekends','holidays','availabilityNotes','authorized','age18','retailExp','yearsExp','posExp','skills','languages','references','refPermission'];
+  function val(id){ const el=document.getElementById(id); return el.type==='checkbox' ? (el.checked?'Yes':'No') : (el.value || ''); }
+  function availabilityText(){ return days.map(d=>`${d}: ${val(d+'-from') || '—'} to ${val(d+'-to') || '—'}`).join('\n'); }
+  function buildText(){
+    return `VintageClothingNearMe.com — Retail Sales Associate Application\n\n`+
+`CONTACT\nFull name: ${val('legalName')}\nPreferred name: ${val('preferredName')}\nEmail: ${val('email')}\nPhone: ${val('phone')}\nCity/state: ${val('cityState')}\nPreferred contact: ${val('contactPref')}\nSMS consent: ${val('smsConsent')}\n\n`+
+`POSITION\nPosition: ${val('position')}\nPreferred location/area: ${val('locationPref')}\nEarliest start date: ${val('startDate')}\nEmployment type: ${val('employmentType')}\nDesired days/week: ${val('daysPerWeek')}\nDesired hours/week: ${val('hoursPerWeek')}\n\n`+
+`AVAILABILITY\n${availabilityText()}\nWeekends: ${val('weekends')}\nHoliday/peak retail periods: ${val('holidays')}\nAvailability notes: ${val('availabilityNotes')}\n\n`+
+`WORK ELIGIBILITY\nAuthorized to work in the U.S.: ${val('authorized')}\nAt least 18 years old: ${val('age18')}\n\n`+
+`EXPERIENCE\nRetail/sales/customer service experience: ${val('retailExp')}\nYears relevant experience: ${val('yearsExp')}\nPOS/cashier experience: ${val('posExp')}\nRelevant skills: ${val('skills')}\nLanguages for work-related customer service: ${val('languages')}\n\n`+
+`REFERENCES\nReferences: ${val('references')}\nPermission to contact references/prior employers: ${val('refPermission')}\n\n`+
+`Applicant certification: Submitted by applicant. Sensitive/protected information was not requested.`;
+  }
+  document.getElementById('appForm').addEventListener('submit', e => { e.preventDefault(); document.getElementById('output').textContent = buildText(); });
+  document.getElementById('copyBtn').addEventListener('click', async () => { const text = buildText(); document.getElementById('output').textContent = text; await navigator.clipboard.writeText(text); alert('Application text copied.'); });
+  document.getElementById('emailBtn').addEventListener('click', () => { const text = buildText(); document.getElementById('output').textContent = text; const subject = encodeURIComponent('Retail Sales Associate Application — ' + val('legalName')); const body = encodeURIComponent(text); window.location.href = `mailto:info@vintageclothingnearme.com?subject=${subject}&body=${body}`; });
+</script>
+</body>
+</html>
